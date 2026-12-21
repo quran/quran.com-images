@@ -40,10 +40,14 @@ sub write {
 		mode => 0711
 	});
 
-	open PNG, ">$path/$file.png";
-	binmode PNG;
+	open my $fh, '>', "$path/$file.png"
+		or die "Failed to open $path/$file.png for writing: $!";
+	binmode $fh;
 
-	print PNG $image->png(9);
+	print {$fh} $image->png(9)
+		or die "Failed to write $path/$file.png: $!";
+	close $fh
+		or die "Failed to close $path/$file.png: $!";
 
 	return;
 }
